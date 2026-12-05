@@ -80,6 +80,8 @@ ul, ol { list-style: none; }
 .people { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 18px; }
 .person { padding: 16px 10px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .avatar { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--mint2); border: 3px solid var(--plum); font-size: 54px; }
+.avatar.has-photo { overflow: hidden; }
+.avatar.has-photo img { width: 100%; height: 100%; object-fit: cover; }
 .avatar.lg { width: 200px; height: 200px; font-size: 96px; }
 .person h4 { font-size: 21px; font-weight: 700; margin-top: 6px; }
 .person p { font-size: 16px; color: var(--plum2); }
