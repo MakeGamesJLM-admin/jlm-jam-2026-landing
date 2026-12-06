@@ -150,6 +150,12 @@ ul, ol { list-style: none; }
 /* community choice prizes */
 .prizes { display: grid; grid-template-columns: 1fr 440px; gap: 44px; }
 .places { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.place.solo { justify-content: center; }
+.place.solo .medal { width: 190px; height: 190px; font-size: 96px; }
+.place.solo h3 { font-size: 60px; }
+.place.solo .gift { font-size: 36px; margin-top: 28px; }
+.place.solo .gift b { font-size: 48px; }
+.place.solo .merch { margin-top: 30px; font-size: 26px; padding: 12px 26px; }
 .place { padding: 30px; height: 560px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .place.first { background: var(--peach); }
 .medal { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: var(--white); border: 3px solid var(--plum); color: var(--magenta); font-size: 76px; }
