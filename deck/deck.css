@@ -149,23 +149,22 @@ ul, ol { list-style: none; }
 
 /* community choice prizes */
 .prizes { display: grid; grid-template-columns: 1fr 440px; gap: 44px; }
-.places { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-.place.solo { justify-content: center; }
-.place.solo .medal { width: 190px; height: 190px; font-size: 96px; }
-.place.solo h3 { font-size: 60px; }
-.place.solo .gift { font-size: 36px; margin-top: 28px; }
-.place.solo .gift b { font-size: 48px; }
-.place.solo .merch { margin-top: 30px; font-size: 26px; padding: 12px 26px; }
-.place { padding: 30px; height: 560px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.place.first { background: var(--peach); }
-.medal { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: var(--white); border: 3px solid var(--plum); color: var(--magenta); font-size: 76px; }
-.place h3 { font-size: 46px; font-weight: 800; margin-top: 22px; }
-.place .pen { font-size: 20px; color: var(--plum2); margin-top: 4px; }
-.place .gift { font-size: 28px; font-weight: 700; margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
-.place .gift b { flex-basis: 100%; font-size: 40px; font-weight: 800; }
-.place .merch { font-size: 22px; margin-top: auto; display: flex; align-items: center; gap: 10px; background: var(--white); border: 2px solid var(--plum); border-radius: 999px; padding: 10px 20px; }
-.place svg { flex: none; }
-.gift svg, .merch svg { color: var(--magenta); }
+.winner { background: var(--peach); padding: 26px 30px; height: 560px; display: flex; flex-direction: column; }
+.whead { display: flex; align-items: center; gap: 20px; }
+.whead .dot { width: 84px; height: 84px; font-size: 42px; }
+.whead h3 { font-size: 50px; font-weight: 800; }
+.whead .pen { font-size: 20px; color: var(--plum2); align-self: flex-end; margin-bottom: 10px; }
+.witems { flex: 1; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: stretch; margin-top: 22px; }
+.witem { background: var(--white); border: 3px solid var(--plum); border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.wvis { height: 214px; display: grid; place-items: center; }
+.wvis img { height: 214px; width: auto; }
+.giftcard { position: relative; width: 300px; height: 186px; border: 10px solid var(--plum); border-radius: 22px; background: var(--white); transform: rotate(-6deg);
+  display: grid; place-items: center; color: var(--magenta); font-size: 96px; }
+.giftcard i { position: absolute; left: 0; right: 0; top: 30px; height: 10px; background: var(--plum); opacity: .18; }
+.witem h4 { font-size: 32px; font-weight: 800; margin-top: 18px; }
+.witem p { font-size: 28px; font-weight: 700; margin-top: 6px; }
+.witem p.ph { font-weight: 800; }
+.plus { display: grid; place-items: center; font-size: 64px; font-weight: 800; color: var(--plum); }
 .votecard { padding: 30px; height: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .qrslot { width: 340px; height: 340px; border: 3px dashed var(--plum2); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--plum2); font-size: 120px; }
 .qrslot span { font-size: 22px; }
