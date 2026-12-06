@@ -147,6 +147,25 @@ ul, ol { list-style: none; }
 .info p { font-size: 21px; margin-top: 18px; }
 .info p.big { font-size: 26px; color: var(--plum); }
 
+/* community choice prizes */
+.prizes { display: grid; grid-template-columns: 1fr 440px; gap: 44px; }
+.places { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.place { padding: 30px; height: 560px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.place.first { background: var(--peach); }
+.medal { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: var(--white); border: 3px solid var(--plum); color: var(--magenta); font-size: 76px; }
+.place h3 { font-size: 46px; font-weight: 800; margin-top: 22px; }
+.place .pen { font-size: 20px; color: var(--plum2); margin-top: 4px; }
+.place .gift { font-size: 28px; font-weight: 700; margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.place .gift b { flex-basis: 100%; font-size: 40px; font-weight: 800; }
+.place .merch { font-size: 22px; margin-top: auto; display: flex; align-items: center; gap: 10px; background: var(--white); border: 2px solid var(--plum); border-radius: 999px; padding: 10px 20px; }
+.place svg { flex: none; }
+.gift svg, .merch svg { color: var(--magenta); }
+.votecard { padding: 30px; height: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.qrslot { width: 340px; height: 340px; border: 3px dashed var(--plum2); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--plum2); font-size: 120px; }
+.qrslot span { font-size: 22px; }
+.votecard h3 { font-size: 34px; font-weight: 800; margin-top: 26px; }
+.votecard p { font-size: 22px; color: var(--plum2); margin-top: 10px; line-height: 1.35; }
+
 /* guests, one per slide */
 .guest1 { display: flex; align-items: center; gap: 70px; padding: 50px 80px; height: 520px; }
 .avatar.xl { width: 380px; height: 380px; font-size: 180px; flex: none; border-width: 4px; }
