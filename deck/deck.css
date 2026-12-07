@@ -88,17 +88,18 @@ ul, ol { list-style: none; }
 
 /* 05 schedule */
 .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
-.day { padding: 14px; height: 570px; }
+.day { padding: 14px; height: 590px; display: flex; flex-direction: column; }
 .dayhead { background: var(--peach); border-radius: 12px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: baseline; }
 .dayhead b { font-size: 31px; font-weight: 800; }
 .dayhead span { font-size: 17px; color: var(--plum2); }
-.day ul { padding: 10px 16px 0; }
-.day li { display: flex; align-items: center; gap: 22px; height: 82px; font-size: 24px; border-bottom: 2px solid var(--mint2); }
+.day ul { padding: 6px 16px 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.day li { display: flex; align-items: center; gap: 22px; flex: 0 1 92px; min-height: 0; font-size: 24px; line-height: 1.2; border-bottom: 2px solid var(--mint2); }
+.day li small { flex-basis: 100%; font-size: 19px; color: var(--plum2); margin-top: 3px; }
 .day li:last-child { border-bottom: 0; }
 .day .time { width: 92px; flex: none; font-size: 25px; text-align: right; }
 .day li > span { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
 .day li b { font-weight: 400; }
-.day li.key { background: var(--peach); border: 3px solid var(--plum); border-radius: 14px; margin: 8px -8px; padding: 0 8px; height: 108px; }
+.day li.key { background: var(--peach); border: 3px solid var(--plum); border-radius: 14px; margin: 6px -8px; padding: 0 8px; flex-basis: 84px; }
 .day li.key b { font-weight: 800; font-size: 26px; }
 .day li.key svg { color: var(--magenta); font-size: 28px; }
 .day li.key small { flex-basis: 100%; font-size: 19px; color: var(--plum); margin-top: 4px; }
