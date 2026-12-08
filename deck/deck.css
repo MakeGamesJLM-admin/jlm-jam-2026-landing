@@ -212,19 +212,79 @@ ul, ol { list-style: none; }
 .themeslide .d3 { right: 72px; top: 186px; width: 192px; }
 .themeslide .d4 { right: 96px; top: 474px; width: 114px; }
 .themeslide .sym { position: absolute; width: 43px; }
-.pre { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-size: 32px; font-weight: 700; color: var(--plum2); }
-.panel { position: absolute; left: 236px; top: 186px; width: 1128px; }
-.panelimg { width: 100%; }
-.themetext { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding-bottom: 10px; }
-.themetext .en { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
-.themetext .he { font-size: 66px; font-weight: 800; line-height: 1; }
+.pre { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 50px; font-weight: 700; color: var(--plum2); }
+/* theme panel: shrink-wrapped around the theme text (the panel picture is stretched to fit) */
+.panel { position: absolute; left: 50%; top: 250px; translate: -50% 0; z-index: 3; }
+.panelimg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.themetext { position: relative; padding: 52px 92px 58px 104px; white-space: nowrap; }
+.themetext .en { display: block; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
 .curtain { position: absolute; inset: 0; z-index: 5; transition: opacity 1.2s ease; }
 .curtain img { width: 100%; height: 100%; }
 .themeslide.revealed .curtain { opacity: 0; pointer-events: none; }
 .themeslide.nocurtain .curtain { display: none; }
-.themeslide .themetext b { opacity: 0; transform: scale(.6); transition: opacity .6s ease .7s, transform .9s cubic-bezier(.2, 1.6, .4, 1) .7s; }
-.themeslide.revealed .themetext b { opacity: 1; transform: none; }
-.themeslide.revealed .themetext .he { transition-delay: 1.1s; }
+.themeslide .themetext b { opacity: 0; }
+.themeslide.revealed .themetext b { animation: pop-text 1.2s cubic-bezier(.2, 1.6, .4, 1) 7.1s both; }
+@keyframes pop-text { from { opacity: 0; scale: .6; } 40% { opacity: 1; } to { opacity: 1; scale: 1; } }
+.themeslide.revealed .panel { animation: pop-panel 1s cubic-bezier(.2, 1.5, .4, 1) 6.7s both; }
+@keyframes pop-panel { from { opacity: 0; scale: .4; } 50% { opacity: 1; } to { opacity: 1; scale: 1; } }
+
+/* theme build-up: a square, a circle and a triangle are pulled together and collide, the theme pops out
+   above them, and the shapes stay on, circling each other below the theme.
+   Timeline from the reveal: pop in .6s, resist 1.1–2.7s, pulled in (accelerating) 2.7–6.4s, impact 6.4s,
+   panel 6.7s, theme text 7.1s, then the orbit runs for as long as the slide is up.
+   Runs every time the slide gets .revealed. */
+.buildup { position: absolute; left: 800px; top: 615px; width: 0; height: 0; z-index: 4; pointer-events: none; display: none; }
+.themeslide.revealed .buildup { display: block; }
+.orbit { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.themeslide.revealed .orbit { animation: orbit 9s 6.4s linear infinite; }
+@keyframes orbit { to { rotate: 360deg; } }
+.bshape { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; opacity: 0; }
+.bshape svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(6px 6px 0 var(--plum)); }
+.bshape svg * { stroke: var(--plum); stroke-width: 8; }
+.bsq svg rect { fill: var(--peach); }
+.bci svg circle { fill: var(--lav); }
+.btr svg path { fill: var(--magenta); }
+.themeslide.revealed .bshape { animation: var(--pull) 5.8s .6s both, var(--settle) 1.1s 6.4s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+.themeslide.revealed .bshape svg { animation: var(--spin) 5.8s .6s both, shake .12s 5.4s 8 linear, selfspin 4.5s 6.4s linear infinite; }
+.bsq { --pull: pull-sq; --spin: spin-sq; --settle: settle-sq; }
+.bci { --pull: pull-ci; --spin: spin-ci; --settle: settle-ci; }
+.btr { --pull: pull-tr; --spin: spin-tr; --settle: settle-tr; }
+/* 0–8% pop in, 8–36% straining against the pull, 36–100% yanked together (ease-in = speeding up) */
+@keyframes pull-sq {
+  0% { opacity: 0; translate: -440px -220px; scale: 0; }
+  8% { opacity: 1; translate: -440px -220px; scale: 1; animation-timing-function: ease-in-out; }
+  18% { translate: -420px -214px; } 26% { translate: -430px -217px; animation-timing-function: ease-in-out; }
+  36% { translate: -405px -209px; animation-timing-function: cubic-bezier(.55, 0, .95, .45); }
+  100% { opacity: 1; translate: -48px -28px; scale: 1; } }
+@keyframes pull-ci {
+  0% { opacity: 0; translate: 440px -220px; scale: 0; }
+  8% { opacity: 1; translate: 440px -220px; scale: 1; animation-timing-function: ease-in-out; }
+  18% { translate: 420px -214px; } 26% { translate: 430px -217px; animation-timing-function: ease-in-out; }
+  36% { translate: 405px -209px; animation-timing-function: cubic-bezier(.55, 0, .95, .45); }
+  100% { opacity: 1; translate: 48px -28px; scale: 1; } }
+@keyframes pull-tr {
+  0% { opacity: 0; translate: 0px 130px; scale: 0; }
+  8% { opacity: 1; translate: 0px 130px; scale: 1; animation-timing-function: ease-in-out; }
+  18% { translate: 0px 123px; } 26% { translate: 0px 126px; animation-timing-function: ease-in-out; }
+  36% { translate: 0px 117px; animation-timing-function: cubic-bezier(.55, 0, .95, .45); }
+  100% { opacity: 1; translate: 0px 55px; scale: 1; } }
+@keyframes settle-sq { 0% { translate: -48px -28px; scale: 1; } 30% { scale: 1.15; } 100% { translate: -80px -46px; scale: .62; } }
+@keyframes settle-ci { 0% { translate: 48px -28px; scale: 1; } 30% { scale: 1.15; } 100% { translate: 80px -46px; scale: .62; } }
+@keyframes settle-tr { 0% { translate: 0px 55px; scale: 1; } 30% { scale: 1.15; } 100% { translate: 0px 92px; scale: .62; } }
+@keyframes spin-sq { 0% { rotate: -45deg; } 8% { rotate: 0deg; } 18% { rotate: 8deg; } 26% { rotate: -6deg; }
+  36% { rotate: 6deg; animation-timing-function: cubic-bezier(.55, 0, .95, .45); } 100% { rotate: 360deg; } }
+@keyframes spin-ci { 0% { scale: 1; } 18% { scale: 1.08 .94; } 26% { scale: .96 1.04; } 36% { scale: 1.05 .96; } 100% { scale: 1; } }
+@keyframes spin-tr { 0% { rotate: 60deg; } 8% { rotate: 0deg; } 18% { rotate: -8deg; } 26% { rotate: 6deg; }
+  36% { rotate: -5deg; animation-timing-function: cubic-bezier(.55, 0, .95, .45); } 100% { rotate: -360deg; } }
+@keyframes shake { 0%, 100% { translate: 0 0; } 25% { translate: 3px -2px; } 50% { translate: -3px 2px; } 75% { translate: 2px 3px; } }
+@keyframes selfspin { from { rotate: 0deg; } to { rotate: -360deg; } }
+.buildup .flash, .buildup .ring { position: absolute; border-radius: 50%; opacity: 0; }
+.buildup .flash { left: -260px; top: -260px; width: 520px; height: 520px; background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, .85) 35%, rgba(255, 255, 255, 0) 70%); }
+.buildup .ring { left: -500px; top: -500px; width: 1000px; height: 1000px; border: 14px solid var(--magenta); }
+.themeslide.revealed .buildup .flash { animation: flash .9s 6.4s ease-out; }
+.themeslide.revealed .buildup .ring { animation: ring 1.1s 6.4s cubic-bezier(.1, .7, .3, 1); }
+@keyframes flash { 0% { opacity: 0; scale: .2; } 20% { opacity: 1; } 100% { opacity: 0; scale: 1.6; } }
+@keyframes ring { 0% { opacity: 1; scale: .05; border-width: 30px; } 100% { opacity: 0; scale: 1; border-width: 4px; } }
 
 /* keyboard hint (fades out) */
 .hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 500 14px Rubik, Arial, sans-serif; color: #fff;

@@ -31,7 +31,6 @@
     const t = document.querySelector(".themeslide .themetext");
     if (!theme || !t) return;
     t.querySelector(".en").textContent = theme.en;
-    t.querySelector(".he").textContent = theme.he;
   }
 
   // ---------- audience view ----------
