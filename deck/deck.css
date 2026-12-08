@@ -43,9 +43,11 @@ ul, ol { list-style: none; }
 
 /* 01 arrival */
 .arrival .qrcard { position: absolute; left: 60px; top: 48px; width: 672px; height: 810px; text-align: center; }
-.arrival .qr, .qr2 .qr { width: 648px; height: 648px; margin: 6px auto 0; }
-.qrcap { font-size: 33px; font-weight: 700; margin-top: 8px; }
-.qrcap-en { font-size: 21px; color: var(--plum2); margin-top: 6px; }
+.arrival .qr, .qr2 .qr { width: 580px; height: 580px; margin: 6px auto 0; }
+.qrcap { font-size: 46px; font-weight: 800; line-height: 1.12; margin: 6px 20px 0; color: var(--magenta); }
+.qrcap-en { font-size: 30px; font-weight: 700; color: var(--plum); margin-top: 8px; }
+.slide.on .qrcap, .slide.on .qrcap-en { animation: qr-pulse 1.6s ease-in-out infinite; }
+@keyframes qr-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
 .arr-info { position: absolute; right: 72px; top: 132px; width: 744px; }
 .arr-info .lockup { width: 714px; margin-right: 0; margin-left: auto; }
 .inforow { display: flex; align-items: center; gap: 26px; margin-top: 36px; font-size: 38px; font-weight: 700; }
