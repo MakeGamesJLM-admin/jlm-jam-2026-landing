@@ -357,3 +357,58 @@ body.presenter .stage { display: none; }
 .qslide h1 { font-size: 120px; font-weight: 800; margin-top: 34px; line-height: 1; }
 .qslide .qen { font-size: 34px; color: var(--plum2); margin-top: 14px; }
 .qslide .qsub { font-size: 32px; margin-top: 26px; }
+
+/* ---- readability pass for the big screen: nothing under ~22px, cards sized to their content ---- */
+/* 02 welcome */
+.goalhero h2 { font-size: 76px; }
+.goalhero .glabel { font-size: 30px; }
+.wstep { height: auto; padding: 28px 30px; }
+.wstep h3 { font-size: 36px; }
+.wstep p { font-size: 26px; line-height: 1.3; }
+/* 03 about */
+.abhero h2 { font-size: 60px; }
+.abhero .absub { font-size: 32px; }
+.abacts { margin-top: 40px; }
+.abact { height: auto; padding: 28px 26px; display: flex; align-items: center; gap: 18px; }
+.abact h3 { font-size: 30px; margin-top: 0; line-height: 1.2; }
+.abjoin { font-size: 30px; padding: 14px 36px; margin-top: 40px; }
+.abjoin svg { font-size: 34px; }
+/* 04 thanks and team */
+.label { font-size: 24px; }
+.volunteers { font-size: 30px; }
+.thanks .people { gap: 16px; }
+.thanks .person { padding: 22px 6px; }
+.thanks .person h4 { font-size: 25px; line-height: 1.15; }
+.thanks .person p { font-size: 20px; line-height: 1.2; }
+.tag { font-size: 18px; padding: 4px 18px; }
+/* 05 schedule */
+.day li { font-size: 27px; }
+.day .time { font-size: 27px; }
+.day li small, .day li.key small { font-size: 22px; }
+.day li.key b { font-size: 29px; }
+.dayhead b { font-size: 34px; }
+/* 06 house */
+.room { height: 300px; font-size: 130px; }
+.room b { font-size: 42px; }
+.wf small { font-size: 26px; }
+/* 07 tips */
+.tips { grid-auto-rows: 262px; }
+.tip h3 { font-size: 38px; }
+.tip p { font-size: 30px; margin-top: 20px; line-height: 1.3; }
+/* 08 prizes */
+.pill.vote { font-size: 30px; padding: 16px 38px; }
+/* 12 brainstorm */
+.rounds span { font-size: 26px; }
+.eg { font-size: 23px; }
+.info p { font-size: 24px; }
+.bsfoot .info { height: auto; padding: 22px 28px; }
+.bsfoot .info p.big { font-size: 28px; }
+.body.about.nohead { top: 190px; }
+.thanks .person p { font-size: 22px; }
+.tag { font-size: 20px; }
+.day { height: 624px; }
+.day li { flex: 1 1 auto; padding: 6px 0; }
+.room { height: 350px; font-size: 140px; }
+.tips { grid-auto-rows: 250px; }
+.kh h3 { font-size: 30px; }
+.tip .kh h3 { font-size: 34px; }
