@@ -115,6 +115,11 @@ ul, ol { list-style: none; }
 .room b { font-size: 24px; }
 .entrance { margin: 24px auto 0; width: max-content; display: flex; align-items: center; gap: 12px; padding: 10px 30px; border-radius: 999px; background: var(--peach); border: 2px solid var(--plum); font-size: 28px; }
 .entrance b { font-size: 21px; }
+.infolist li.wifi { background: var(--peach); border: 3px solid var(--plum); border-radius: 18px; padding: 14px 20px; box-shadow: var(--shadow); }
+.wf { display: flex; gap: 34px; }
+.wf > span { display: flex; flex-direction: column; }
+.wf small { font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--plum2); }
+.wf b { font-size: 36px; font-weight: 800; line-height: 1.1; }
 .mapnote { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 15px; color: var(--plum2); }
 
 /* 06 build */
@@ -320,3 +325,10 @@ body.presenter .stage { display: none; }
 .toast { position: fixed; right: 20px; bottom: 20px; z-index: 20; background: #fff; color: var(--plum); border: 3px solid var(--plum); border-radius: 14px; padding: 12px 18px; font: 600 16px Rubik, Arial, sans-serif; direction: ltr; box-shadow: var(--shadow); transition: opacity .6s; }
 .toast.gone { opacity: 0; }
 .unlock input, .unlock button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--plum); }
+
+/* open questions */
+.qslide { position: absolute; inset: 0 0 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.qmark { display: grid; place-items: center; width: 220px; height: 220px; border-radius: 50%; background: var(--peach); border: 6px solid var(--plum); box-shadow: var(--shadow); font-size: 170px; font-weight: 800; color: var(--magenta); line-height: 1; padding-bottom: 8px; }
+.qslide h1 { font-size: 120px; font-weight: 800; margin-top: 34px; line-height: 1; }
+.qslide .qen { font-size: 34px; color: var(--plum2); margin-top: 14px; }
+.qslide .qsub { font-size: 32px; margin-top: 26px; }
