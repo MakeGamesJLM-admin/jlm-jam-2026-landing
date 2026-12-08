@@ -183,7 +183,7 @@
     const ok = await ensureTheme();
     const f = $(".lock");
     f.classList.toggle("ok", ok); f.classList.toggle("bad", !ok);
-    $(".lockmsg").textContent = ok ? "Theme unlocked on this computer ✓ One “next” from the brainstorm shows it." : "Theme is locked. Enter the passphrase:";
+    $(".lockmsg").textContent = ok ? "Theme unlocked on this computer ✓ One “next” from the slide before it shows it." : "Theme is locked. Enter the passphrase:";
     f.querySelector("input").style.display = f.querySelector("button").style.display = ok ? "none" : "";
     return ok;
   }

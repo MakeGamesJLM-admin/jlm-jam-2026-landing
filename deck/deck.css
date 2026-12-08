@@ -23,7 +23,8 @@ ul, ol { list-style: none; }
 .head { position: absolute; right: 72px; left: 280px; top: 42px; }
 .head h1 { font-size: 52px; font-weight: 800; line-height: 1.15; }
 .head .kicker { font-size: 23px; font-weight: 500; color: var(--plum2); margin-top: 6px; text-align: right; }
-.body { position: absolute; left: 72px; right: 72px; top: 214px; }
+.body { position: absolute; left: 72px; right: 72px; top: 184px; }
+.body.nohead { top: 150px; }
 .card { background: var(--white); border: 3px solid var(--plum); border-radius: 18px; box-shadow: var(--shadow); }
 .banner, .pill { background: var(--peach); border: 3px solid var(--plum); box-shadow: var(--shadow); font-weight: 700; }
 .pill { border-radius: 999px; }
@@ -70,11 +71,30 @@ ul, ol { list-style: none; }
 .wstep p { font-size: 20px; color: var(--plum2); margin-top: 8px; line-height: 1.35; }
 
 /* 04 thanks */
+/* about MakeGamesJLM */
+.abhero { display: flex; align-items: center; gap: 44px; background: var(--peach); border: 3px solid var(--plum); border-radius: 22px;
+  box-shadow: var(--shadow); padding: 26px 44px; }
+.abhero .ablogo { width: 190px; height: auto; flex: none; }
+.abhero h2 { font-size: 54px; font-weight: 800; line-height: 1.1; }
+.abhero .absub { font-size: 29px; font-weight: 700; margin-top: 10px; }
+.abhero .aben { font-size: 20px; color: var(--plum2); margin-top: 10px; text-align: right; }
+.abacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 36px; }
+.abact { padding: 22px 24px; height: 206px; }
+.abact h3 { font-size: 26px; font-weight: 800; margin-top: 14px; }
+.abact p { font-size: 19px; color: var(--plum2); margin-top: 6px; line-height: 1.35; }
+.abjoin { display: flex; align-items: center; gap: 14px; padding: 12px 30px; font-size: 25px; width: max-content; margin: 34px auto 0; }
+.abjoin svg { font-size: 30px; color: var(--magenta); }
+.abjoin b { font-weight: 800; color: var(--magenta); }
+
 .label { font-size: 19px; font-weight: 700; color: var(--plum2); }
-.logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 10px; }
-.logoslot { height: 100px; border: 2px dashed var(--plum2); border-radius: 12px; background: var(--white); display: grid; place-items: center; font-size: 17px; color: var(--plum2); }
-.volunteers { font-size: 27px; font-weight: 700; margin-top: 24px; }
-.people { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 18px; }
+.logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 12px; }
+.logoslot { height: 150px; border: 3px solid var(--plum); border-radius: 16px; background: var(--white); display: grid; place-items: center; padding: 16px 22px; box-shadow: var(--shadow); }
+.logoslot img { max-width: 100%; max-height: 112px; object-fit: contain; }
+.volunteers { font-size: 27px; font-weight: 700; margin-top: 30px; }
+.people { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 22px; }
+.thanks .person { padding: 22px 10px 22px; }
+.thanks .avatar { width: 130px; height: 130px; }
+.thanks .person h4 { font-size: 23px; }
 .person { padding: 16px 10px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .avatar { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--mint2); border: 3px solid var(--plum); font-size: 54px; }
 .avatar.has-photo { overflow: hidden; }
@@ -106,21 +126,23 @@ ul, ol { list-style: none; }
 .day li.key .time.tbd { color: var(--plum2); }
 
 /* 06 house */
-.house { display: grid; grid-template-columns: 1fr 744px; gap: 48px; }
-.infolist { display: grid; gap: 22px; padding-top: 6px; }
-.infolist li { display: flex; align-items: center; gap: 20px; font-size: 23px; }
-.map { padding: 28px; height: 570px; position: relative; }
-.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.room { height: 172px; border-radius: 14px; background: var(--mint2); border: 2px solid var(--plum); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 62px; }
-.room b { font-size: 24px; }
-.entrance { margin: 24px auto 0; width: max-content; display: flex; align-items: center; gap: 12px; padding: 10px 30px; border-radius: 999px; background: var(--peach); border: 2px solid var(--plum); font-size: 28px; }
-.entrance b { font-size: 21px; }
-.infolist li.wifi { background: var(--peach); border: 3px solid var(--plum); border-radius: 18px; padding: 14px 20px; box-shadow: var(--shadow); }
-.wf { display: flex; gap: 34px; }
+.rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.room { height: 330px; background: var(--mint2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; font-size: 120px; }
+.room svg { color: var(--plum); }
+.room b { font-size: 38px; font-weight: 800; }
+.wifi { display: flex; align-items: center; justify-content: center; gap: 30px; width: max-content; margin: 44px auto 0; background: var(--peach); border: 3px solid var(--plum); border-radius: 22px; padding: 18px 40px; box-shadow: var(--shadow); }
+.wifi .dot { background: var(--white); color: var(--magenta); }
+.wf { display: flex; gap: 60px; }
 .wf > span { display: flex; flex-direction: column; }
-.wf small { font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--plum2); }
-.wf b { font-size: 36px; font-weight: 800; line-height: 1.1; }
-.mapnote { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 15px; color: var(--plum2); }
+.wf small { font-size: 22px; font-weight: 700; color: var(--plum2); }
+.wf b { font-size: 52px; font-weight: 800; line-height: 1.1; }
+
+/* jamming best practices */
+.tips { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 250px; gap: 32px; }
+.tip { padding: 30px 32px; }
+.tip .kh { display: flex; align-items: center; gap: 18px; }
+.tip h3 { font-size: 36px; font-weight: 800; }
+.tip p { font-size: 26px; margin-top: 22px; line-height: 1.35; }
 
 /* 06 build */
 .submitrow { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -154,13 +176,16 @@ ul, ol { list-style: none; }
 .info p.big { font-size: 26px; color: var(--plum); }
 
 /* community choice prizes */
-.prizes { display: grid; grid-template-columns: 1fr 440px; gap: 44px; }
-.winner { background: var(--peach); padding: 26px 30px; height: 560px; display: flex; flex-direction: column; }
+.prizes { display: flex; flex-direction: column; align-items: center; }
+.winner { background: var(--peach); padding: 26px 40px; width: 1180px; height: 500px; display: flex; flex-direction: column; }
 .whead { display: flex; align-items: center; gap: 20px; }
 .whead .dot { width: 84px; height: 84px; font-size: 42px; }
 .whead h3 { font-size: 50px; font-weight: 800; }
 .whead .pen { font-size: 20px; color: var(--plum2); align-self: flex-end; margin-bottom: 10px; }
-.witems { flex: 1; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: stretch; margin-top: 22px; }
+.witems { flex: 1; display: grid; grid-template-columns: 1fr 90px 1fr; align-items: stretch; margin-top: 22px; }
+.glory { display: grid; place-items: center; width: 214px; height: 214px; border-radius: 50%; border: 10px solid var(--plum); background: var(--white); color: var(--magenta); font-size: 120px; transform: rotate(-6deg); }
+.pill.vote { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding: 14px 34px; font-size: 26px; background: var(--white); }
+.pill.vote svg { font-size: 32px; color: var(--magenta); }
 .witem { background: var(--white); border: 3px solid var(--plum); border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .wvis { height: 214px; display: grid; place-items: center; }
 .wvis img { height: 214px; width: auto; }
@@ -183,7 +208,7 @@ ul, ol { list-style: none; }
 .gtext { position: relative; flex: 1; }
 .gtext .num { position: absolute; left: 0; top: 0; }
 .gtext h2 { font-size: 80px; font-weight: 800; line-height: 1.1; }
-.gtext .role { font-size: 28px; color: var(--plum2); margin-top: 10px; }
+.gtext .role { font-size: 40px; font-weight: 700; color: var(--plum2); margin-top: 16px; }
 .gtext .glabel { font-size: 22px; font-weight: 700; color: var(--plum2); margin-top: 48px; }
 .gtext .about { font-size: 44px; font-weight: 700; margin-top: 8px; line-height: 1.25; }
 .gdots { display: flex; justify-content: center; gap: 16px; margin-top: 30px; }
