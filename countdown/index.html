@@ -32,8 +32,9 @@
   }
   #clock.urgent { color: var(--magenta); }
   #clock.done { font-size: min(15vw, 30vh); color: var(--magenta); }
+  .jam { position: absolute; top: 3vh; right: 3vw; width: clamp(140px, 20vw, 340px); }
   #fs {
-    position: absolute; top: 3vh; right: 3vw; z-index: 2;
+    position: absolute; bottom: 3vh; right: 3vw; z-index: 2;
     font: 700 clamp(14px, 1.4vw, 22px) 'Rubik', sans-serif; color: var(--plum);
     background: var(--peach); border: 3px solid var(--plum); border-radius: 999px;
     box-shadow: 4px 4px 0 var(--plum); padding: .55em 1.2em; cursor: pointer;
@@ -45,6 +46,7 @@
 </head>
 <body>
   <img class="logo" src="../assets/logo.png" alt="MakeGamesJLM">
+  <img class="jam" src="../deck/assets/title_lockup.png" alt="JLM JAM Hanukkah 2026">
   <button id="fs" type="button">⛶ Fullscreen</button>
 
   <div id="clock">--:--:--</div>
