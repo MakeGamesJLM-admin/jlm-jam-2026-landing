@@ -20,9 +20,11 @@
     overflow: hidden; position: relative;
   }
   .logo { position: absolute; top: 3vh; left: 3vw; width: clamp(80px, 10vw, 170px); }
-  /* Skyline: fixed height (not full width), tiled sideways so it never grows tall on wide screens */
+  /* Skyline: one centred copy at a capped height; the sides continue as flat lavender ground
+     (38.4% = the image's ground height at its left/right edges, 268 of 698 px) */
   .sky { position: absolute; left: 0; right: 0; bottom: 0; height: min(24vh, 37vw); pointer-events: none; opacity: .9;
-    background: url(../assets/skyline.png) center bottom / auto 100% repeat-x; }
+    background: url(../assets/skyline.png) center bottom / auto 100% no-repeat,
+                linear-gradient(#B587DC, #B587DC) left bottom / 100% 38.4% no-repeat; }
   #clock {
     font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1;
     font-size: min(24vw, 46vh); margin: 2vh 0; position: relative; z-index: 1; white-space: nowrap;
