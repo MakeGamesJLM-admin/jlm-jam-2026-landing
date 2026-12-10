@@ -20,7 +20,9 @@
     overflow: hidden; position: relative;
   }
   .logo { position: absolute; top: 3vh; left: 3vw; width: clamp(80px, 10vw, 170px); }
-  .sky { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; opacity: .9; }
+  /* Skyline: fixed height (not full width), tiled sideways so it never grows tall on wide screens */
+  .sky { position: absolute; left: 0; right: 0; bottom: 0; height: min(24vh, 37vw); pointer-events: none; opacity: .9;
+    background: url(../assets/skyline.png) center bottom / auto 100% repeat-x; }
   #clock {
     font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1;
     font-size: min(24vw, 46vh); margin: 2vh 0; position: relative; z-index: 1; white-space: nowrap;
@@ -45,7 +47,7 @@
 
   <div id="clock">--:--:--</div>
 
-  <img class="sky" src="../assets/skyline.png" alt="" aria-hidden="true">
+  <div class="sky" aria-hidden="true"></div>
 
 <script>
   // Target: 17:00 Israel time on the jam's last day (IST = UTC+2 in December).
