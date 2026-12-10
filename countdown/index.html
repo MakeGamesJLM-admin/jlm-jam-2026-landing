@@ -21,9 +21,6 @@
   }
   .logo { position: absolute; top: 3vh; left: 3vw; width: clamp(80px, 10vw, 170px); }
   .sky { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; opacity: .9; }
-  .label { font-weight: 700; font-size: clamp(20px, 3.6vw, 56px); text-align: center; line-height: 1.2; position: relative; z-index: 1; }
-  .label .he { display: block; }
-  .label .en { display: block; font-weight: 500; color: var(--plum2); font-size: .7em; }
   #clock {
     font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1;
     font-size: min(24vw, 46vh); margin: 2vh 0; position: relative; z-index: 1; white-space: nowrap;
@@ -46,10 +43,6 @@
   <img class="logo" src="../assets/logo.png" alt="MakeGamesJLM">
   <button id="fs" type="button">⛶ Fullscreen</button>
 
-  <div class="label" id="top">
-    <span class="he" dir="rtl">הזמן שנותר עד 17:00</span>
-    <span class="en">Time left until 17:00</span>
-  </div>
   <div id="clock">--:--:--</div>
 
   <img class="sky" src="../assets/skyline.png" alt="" aria-hidden="true">
@@ -59,14 +52,13 @@
   // Override with ?at=2026-12-10T17:00:00+02:00 if needed.
   var at = new URLSearchParams(location.search).get('at');
   var target = new Date(at || '2026-12-10T17:00:00+02:00').getTime();
-  var clock = document.getElementById('clock'), topLbl = document.getElementById('top');
+  var clock = document.getElementById('clock');
   function pad(n) { return String(n).padStart(2, '0'); }
   function tick() {
     var ms = target - Date.now();
     if (ms <= 0) {
       clock.textContent = "Time's up!";
       clock.className = 'done';
-      topLbl.innerHTML = '<span class="he" dir="rtl">הזמן נגמר! ידיים מהמקלדת</span><span class="en">Hands off the keyboard</span>';
       return;
     }
     var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
