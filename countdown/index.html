@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLM JAM 2026 · Countdown</title>
+<meta name="theme-color" content="#CFFBF8">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --mint:#CFFBF8; --plum:#671449; --plum2:#8A3A6C; --peach:#FDAA8E; --magenta:#B00C96; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--mint); color: var(--plum);
+    font-family: 'Rubik', system-ui, Arial, sans-serif; -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .logo { position: absolute; top: 3vh; left: 3vw; width: clamp(80px, 10vw, 170px); }
+  .sky { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; opacity: .9; }
+  .label { font-weight: 700; font-size: clamp(20px, 3.6vw, 56px); text-align: center; line-height: 1.2; position: relative; z-index: 1; }
+  .label .he { display: block; }
+  .label .en { display: block; font-weight: 500; color: var(--plum2); font-size: .7em; }
+  #clock {
+    font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1;
+    font-size: min(24vw, 46vh); margin: 2vh 0; position: relative; z-index: 1; white-space: nowrap;
+    color: var(--plum); text-shadow: .04em .04em 0 var(--peach);
+  }
+  #clock.urgent { color: var(--magenta); }
+  #clock.done { font-size: min(15vw, 30vh); color: var(--magenta); }
+  #fs {
+    position: absolute; top: 3vh; right: 3vw; z-index: 2;
+    font: 700 clamp(14px, 1.4vw, 22px) 'Rubik', sans-serif; color: var(--plum);
+    background: var(--peach); border: 3px solid var(--plum); border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--plum); padding: .55em 1.2em; cursor: pointer;
+  }
+  #fs:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--plum); }
+  :fullscreen #fs { opacity: 0; transition: opacity .3s; }
+  :fullscreen #fs:hover { opacity: 1; }
+</style>
+</head>
+<body>
+  <img class="logo" src="../assets/logo.png" alt="MakeGamesJLM">
+  <button id="fs" type="button">⛶ Fullscreen</button>
+
+  <div class="label" id="top">
+    <span class="he" dir="rtl">הזמן שנותר עד 17:00</span>
+    <span class="en">Time left until 17:00</span>
+  </div>
+  <div id="clock">--:--:--</div>
+
+  <img class="sky" src="../assets/skyline.png" alt="" aria-hidden="true">
+
+<script>
+  // Target: 17:00 Israel time on the jam's last day (IST = UTC+2 in December).
+  // Override with ?at=2026-12-10T17:00:00+02:00 if needed.
+  var at = new URLSearchParams(location.search).get('at');
+  var target = new Date(at || '2026-12-10T17:00:00+02:00').getTime();
+  var clock = document.getElementById('clock'), topLbl = document.getElementById('top');
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var ms = target - Date.now();
+    if (ms <= 0) {
+      clock.textContent = "Time's up!";
+      clock.className = 'done';
+      topLbl.innerHTML = '<span class="he" dir="rtl">הזמן נגמר! ידיים מהמקלדת</span><span class="en">Hands off the keyboard</span>';
+      return;
+    }
+    var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    s = s % 60;
+    clock.textContent = (h ? h + ':' + pad(m) : m) + ':' + pad(s);
+    clock.className = ms < 10 * 60 * 1000 ? 'urgent' : '';
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  }
+  tick();
+
+  var fs = document.getElementById('fs');
+  fs.onclick = function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+  };
+  document.addEventListener('fullscreenchange', function () {
+    fs.textContent = document.fullscreenElement ? '✕ Exit fullscreen' : '⛶ Fullscreen';
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'f' || e.key === 'F') fs.click(); });
+</script>
+</body>
+</html>
