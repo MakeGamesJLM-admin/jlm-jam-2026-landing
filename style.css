@@ -421,3 +421,121 @@ section + section { margin-top: clamp(56px, 8vw, 96px); }
   }
   .why-item img { grid-row: span 2; height: auto; width: 76px; margin: 4px 0 0; }
 }
+
+/* ---------- post-jam recap ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 12px;
+  background: var(--card);
+  border: 3px solid var(--plum);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--lavender);
+  font-weight: 700;
+  font-size: 17px;
+}
+.stat b {
+  font-size: clamp(40px, 6vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--magenta);
+}
+
+.theme { text-align: center; max-width: 760px; }
+.theme p { margin: 0 0 14px; }
+.theme .section-title { font-size: clamp(36px, 6vw, 60px); }
+.kicker {
+  margin: 0 0 6px !important;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+html[lang="he"] .kicker { letter-spacing: 0; font-size: 17px; }
+
+.winners { text-align: center; }
+.podium {
+  list-style: none;
+  margin: 0 auto 22px;
+  padding: 0;
+  max-width: 760px;
+  display: grid;
+  gap: 16px;
+  text-align: start;
+}
+.podium li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 20px 22px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 2px solid rgba(103, 20, 73, .14);
+}
+.podium .place-1 {
+  background: var(--peach);
+  border: 3px solid var(--plum);
+  box-shadow: 6px 6px 0 var(--plum);
+}
+.rank {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: var(--mint);
+  font-size: 28px;
+  font-weight: 900;
+}
+.place-2 .rank, .place-3 .rank { background: var(--mint-deep); color: var(--plum); }
+.podium h3 { margin: 4px 0 2px; font-size: 26px; font-weight: 900; line-height: 1.2; }
+.place-1 h3 { font-size: 32px; }
+.podium p { margin: 0 0 6px; }
+.podium .by { font-weight: 700; color: var(--plum-soft); }
+.place-1 .by { color: var(--plum); }
+
+.recap .section-title { margin-bottom: 28px; }
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+.credit {
+  padding: 20px;
+  background: var(--mint-deep);
+  border-radius: var(--radius);
+}
+.credit h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+html[lang="he"] .credit h3 { letter-spacing: 0; font-size: 17px; }
+.credit p { margin: 0; font-weight: 600; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .credits-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .podium li { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px; }
+  .rank { width: 44px; height: 44px; font-size: 22px; }
+  .credits-grid { gap: 12px; }
+  .credit { padding: 16px; }
+}
